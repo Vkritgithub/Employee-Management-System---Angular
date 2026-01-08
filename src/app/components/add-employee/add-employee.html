@@ -1,0 +1,30 @@
+<div class="form-card">
+  <h2 class="form-title">Add Employee</h2>
+ <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+
+    <div class="form-group">
+      <label>Name</label>
+      <input type="text" formControlName="name" />
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" formControlName="email" />
+    </div>
+
+    <div class="form-group">
+      <label>Department</label>
+      <input type="text" formControlName="department" />
+    </div>
+
+    <div class="form-group">
+      <label>Salary</label>
+      <input type="number" formControlName="salary" />
+    </div>
+
+    <button type="submit" class="save-btn">
+      Save
+    </button>
+
+  </form>
+</div>

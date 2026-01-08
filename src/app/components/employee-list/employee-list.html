@@ -1,0 +1,34 @@
+<h2 class="page-title">Employees</h2>
+
+<a routerLink="/add-employee" class="primary-btn">+ Add Employee</a>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Department</th>
+    <th>Salary</th>
+    <th>Actions</th>
+  </tr>
+
+  <tr *ngFor="let emp of employees">
+    <td>{{ emp.id }}</td>
+    <td>{{ emp.name }}</td>
+    <td>{{ emp.email }}</td>
+    <td>{{ emp.department }}</td>
+    <td>{{ emp.salary }}</td>
+    <td class="action-col">
+      <button class="edit-btn" [routerLink]="['/edit-employee', emp.id]">
+        Edit
+      </button>
+      <button class="delete-btn" (click)="deleteEmployee(emp.id)">
+        Delete
+      </button>
+    </td>
+  </tr>
+</table>
+
+<p *ngIf="employees.length === 0" class="empty">
+  No employees found.
+</p>
